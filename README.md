@@ -8,7 +8,7 @@
 
 A fast, lightweight, and scientifically defensible machine learning system that classifies arbitrary URLs as **Phishing** or **Legitimate** using **17 URL-only lexical features** in $< 10\text{ ms}$ without network requests.
 
-Developed as a **B.Tech Semester 3 Mini Project** by **@Akanksha** (Nov 2026).  
+Developed as a **B.Tech Semester 3 Mini Project** by **@Sandeep** (Nov 2026).  
 Critically replicates, evaluates, and extends:
 > **Aldhuwayhi & Alromih (IEEE Access, 2026)**: *"A Dynamic Phishing URL Detection System Integrating Advanced Machine Learning and Crowdsourced Threat Intelligence"*.
 
