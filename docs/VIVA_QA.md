@@ -1,7 +1,7 @@
 # Academic Viva Defense: 15 Critical Questions & Answers
 
 **Project:** Phishing URL Detection System using Machine Learning  
-**Author:** @Akanksha (B.Tech Semester 3 Mini Project)  
+**Author:** @Sandeep (B.Tech Semester 3 Mini Project)  
 **Base Paper:** Aldhuwayhi & Alromih (*IEEE Access*, 2026)  
 **Scope:** Strictly derived from verified empirical results, experimental findings, and documented limitations.
 
