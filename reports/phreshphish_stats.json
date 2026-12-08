@@ -1,0 +1,290 @@
+{
+  "provenance": {
+    "source_script": "src/fetch_phreshphish.py",
+    "repo_id": "phreshphish/phreshphish",
+    "columns_kept": [
+      "url",
+      "label",
+      "target",
+      "date"
+    ],
+    "generated_at_utc": "2026-11-28T12:32:41.828497+00:00"
+  },
+  "splits": {
+    "train": {
+      "row_count": 498255,
+      "label_counts": {
+        "benign": 276729,
+        "phish": 221526
+      },
+      "unique_labels": [
+        "benign",
+        "phish"
+      ],
+      "min_date": "2024-07-02",
+      "max_date": "2025-09-08",
+      "duplicate_urls": 0,
+      "unique_urls": 498255
+    },
+    "test": {
+      "row_count": 168060,
+      "label_counts": {
+        "benign": 91260,
+        "phish": 76800
+      },
+      "unique_labels": [
+        "benign",
+        "phish"
+      ],
+      "min_date": "2025-09-08",
+      "max_date": "2025-12-16",
+      "duplicate_urls": 0,
+      "unique_urls": 168060
+    }
+  },
+  "unique_label_strings": [
+    "benign",
+    "phish"
+  ],
+  "duplicates_and_overlap": {
+    "train_duplicate_urls": 0,
+    "test_duplicate_urls": 0,
+    "combined_duplicate_urls": 0,
+    "urls_in_both_splits": 0,
+    "test_rows_appearing_in_train": 0
+  },
+  "registered_domain_overlaps": {
+    "phreshphish_test_vs_phreshphish_train": {
+      "target_row_count": 168060,
+      "target_unique_domains": 78540,
+      "reference_unique_domains": 212229,
+      "overlapping_unique_domains": 17392,
+      "overlapping_domain_share": 0.221441,
+      "target_rows_in_reference_domains": 82513,
+      "target_row_overlap_share": 0.490973
+    },
+    "fresh_homepages_vs_phreshphish_train": {
+      "target_row_count": 150,
+      "target_unique_domains": 150,
+      "reference_unique_domains": 212229,
+      "overlapping_unique_domains": 79,
+      "overlapping_domain_share": 0.526667,
+      "target_rows_in_reference_domains": 79,
+      "target_row_overlap_share": 0.526667
+    },
+    "fresh_homepages_vs_phiusiil": {
+      "target_row_count": 150,
+      "target_unique_domains": 150,
+      "reference_unique_domains": 197723,
+      "overlapping_unique_domains": 37,
+      "overlapping_domain_share": 0.246667,
+      "target_rows_in_reference_domains": 37,
+      "target_row_overlap_share": 0.246667
+    },
+    "fresh_deep_paths_vs_phreshphish_train": {
+      "target_row_count": 150,
+      "target_unique_domains": 32,
+      "reference_unique_domains": 212229,
+      "overlapping_unique_domains": 27,
+      "overlapping_domain_share": 0.84375,
+      "target_rows_in_reference_domains": 127,
+      "target_row_overlap_share": 0.846667
+    },
+    "fresh_deep_paths_vs_phiusiil": {
+      "target_row_count": 150,
+      "target_unique_domains": 32,
+      "reference_unique_domains": 197723,
+      "overlapping_unique_domains": 12,
+      "overlapping_domain_share": 0.375,
+      "target_rows_in_reference_domains": 60,
+      "target_row_overlap_share": 0.4
+    },
+    "fresh_phishing_vs_phreshphish_train": {
+      "target_row_count": 300,
+      "target_unique_domains": 263,
+      "reference_unique_domains": 212229,
+      "overlapping_unique_domains": 9,
+      "overlapping_domain_share": 0.034221,
+      "target_rows_in_reference_domains": 15,
+      "target_row_overlap_share": 0.05
+    },
+    "fresh_phishing_vs_phiusiil": {
+      "target_row_count": 300,
+      "target_unique_domains": 263,
+      "reference_unique_domains": 197723,
+      "overlapping_unique_domains": 4,
+      "overlapping_domain_share": 0.015209,
+      "target_rows_in_reference_domains": 10,
+      "target_row_overlap_share": 0.033333
+    }
+  },
+  "parse_fallbacks": {
+    "train": {
+      "total": 1,
+      "by_label": {
+        "benign": 0,
+        "phish": 1
+      }
+    },
+    "test": {
+      "total": 0,
+      "by_label": {
+        "benign": 0,
+        "phish": 0
+      }
+    }
+  },
+  "feature_extraction_errors": {
+    "train": {
+      "total_exceptions": 1,
+      "by_label": {
+        "benign": 0,
+        "phish": 1
+      },
+      "examples": [
+        {
+          "url": "https://npaiaajvaxrjmmhagh.com\u2215[-randomstring1-]\u2215[-randomstring2-]\u2215[-randomstring3-]@npaiaajvaxrjmmhagh.\ud835\udd67\ud835\udd5a\ud835\udd63\ud835\udd61\ud835\udd5e\ud835\udd60\ud835\udd5b.cn/caonima=[-randomstring4-].co.jp/",
+          "label": "phish",
+          "error_type": "ValueError",
+          "error": "'npaiaajvaxrjmmhagh.\ud835\udd67\ud835\udd5a\ud835\udd63\ud835\udd61\ud835\udd5e\ud835\udd60\ud835\udd5b.cn' does not appear to be an IPv4 or IPv6 address"
+        }
+      ]
+    },
+    "test": {
+      "total_exceptions": 0,
+      "by_label": {
+        "benign": 0,
+        "phish": 0
+      },
+      "examples": []
+    }
+  },
+  "url_format_shares": {
+    "phreshphish_benign": {
+      "count": 367989,
+      "parse_fallback_count": 0,
+      "bare_path_share": 6.8e-05,
+      "root_only_path_share": 0.072597,
+      "deep_path_share": 0.927335,
+      "non_empty_path_share": 0.999932,
+      "non_root_path_share": 0.927335,
+      "trailing_slash_share": 0.344114,
+      "https_scheme_share": 0.978388,
+      "www_prefix_share": 0.571628,
+      "query_string_share": 0.000185,
+      "mean_url_length": 60.5656
+    },
+    "phreshphish_phishing": {
+      "count": 298326,
+      "parse_fallback_count": 1,
+      "bare_path_share": 0.151616,
+      "root_only_path_share": 0.356529,
+      "deep_path_share": 0.491855,
+      "non_empty_path_share": 0.848384,
+      "non_root_path_share": 0.491855,
+      "trailing_slash_share": 0.336028,
+      "https_scheme_share": 0.862325,
+      "www_prefix_share": 0.071056,
+      "query_string_share": 0.11648,
+      "mean_url_length": 55.3672
+    },
+    "phreshphish_train_benign": {
+      "count": 276729,
+      "parse_fallback_count": 0,
+      "bare_path_share": 9e-05,
+      "root_only_path_share": 0.068092,
+      "deep_path_share": 0.931818,
+      "non_empty_path_share": 0.99991,
+      "non_root_path_share": 0.931818,
+      "trailing_slash_share": 0.338754,
+      "https_scheme_share": 0.978792,
+      "www_prefix_share": 0.57741,
+      "query_string_share": 5.8e-05,
+      "mean_url_length": 61.0472
+    },
+    "phreshphish_train_phishing": {
+      "count": 221526,
+      "parse_fallback_count": 1,
+      "bare_path_share": 0.057646,
+      "root_only_path_share": 0.410507,
+      "deep_path_share": 0.531847,
+      "non_empty_path_share": 0.942354,
+      "non_root_path_share": 0.531847,
+      "trailing_slash_share": 0.436802,
+      "https_scheme_share": 0.866449,
+      "www_prefix_share": 0.03902,
+      "query_string_share": 0.073811,
+      "mean_url_length": 52.8444
+    },
+    "phreshphish_test_benign": {
+      "count": 91260,
+      "parse_fallback_count": 0,
+      "bare_path_share": 0.0,
+      "root_only_path_share": 0.086259,
+      "deep_path_share": 0.913741,
+      "non_empty_path_share": 1.0,
+      "non_root_path_share": 0.913741,
+      "trailing_slash_share": 0.360366,
+      "https_scheme_share": 0.977164,
+      "www_prefix_share": 0.554098,
+      "query_string_share": 0.00057,
+      "mean_url_length": 59.1052
+    },
+    "phreshphish_test_phishing": {
+      "count": 76800,
+      "parse_fallback_count": 0,
+      "bare_path_share": 0.422669,
+      "root_only_path_share": 0.200833,
+      "deep_path_share": 0.376497,
+      "non_empty_path_share": 0.577331,
+      "non_root_path_share": 0.376497,
+      "trailing_slash_share": 0.045352,
+      "https_scheme_share": 0.85043,
+      "www_prefix_share": 0.163464,
+      "query_string_share": 0.239557,
+      "mean_url_length": 62.6444
+    },
+    "phiusiil_all": {
+      "count": 235795,
+      "parse_fallback_count": 0,
+      "bare_path_share": 0.743731,
+      "root_only_path_share": 0.139829,
+      "deep_path_share": 0.11644,
+      "non_empty_path_share": 0.256269,
+      "non_root_path_share": 0.11644,
+      "trailing_slash_share": 0.156123,
+      "https_scheme_share": 0.780534,
+      "www_prefix_share": 0.748939,
+      "query_string_share": 0.025781,
+      "mean_url_length": 35.367
+    },
+    "phiusiil_benign": {
+      "count": 134850,
+      "parse_fallback_count": 0,
+      "bare_path_share": 1.0,
+      "root_only_path_share": 0.0,
+      "deep_path_share": 0.0,
+      "non_empty_path_share": 0.0,
+      "non_root_path_share": 0.0,
+      "trailing_slash_share": 0.0,
+      "https_scheme_share": 1.0,
+      "www_prefix_share": 1.0,
+      "query_string_share": 0.0,
+      "mean_url_length": 27.2286
+    },
+    "phiusiil_phishing": {
+      "count": 100945,
+      "parse_fallback_count": 0,
+      "bare_path_share": 0.401387,
+      "root_only_path_share": 0.326623,
+      "deep_path_share": 0.27199,
+      "non_empty_path_share": 0.598613,
+      "non_root_path_share": 0.27199,
+      "trailing_slash_share": 0.364684,
+      "https_scheme_share": 0.487354,
+      "www_prefix_share": 0.413552,
+      "query_string_share": 0.060221,
+      "mean_url_length": 46.2388
+    }
+  }
+}

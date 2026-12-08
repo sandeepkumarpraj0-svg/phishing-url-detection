@@ -1,0 +1,33 @@
+{
+  "project_name": "phishing-url-detection",
+  "version": "1.0.0",
+  "framework": "gsd-spec-driven",
+  "author": "Akanksha",
+  "academic_context": "B.Tech Semester 3 Mini Project",
+  "base_paper": {
+    "title": "A Dynamic Phishing URL Detection System Integrating Advanced Machine Learning and Crowdsourced Threat Intelligence",
+    "authors": "Aldhuwayhi and Alromih",
+    "venue": "IEEE Access",
+    "year": 2026,
+    "doi": "10.1109/ACCESS.2026.3700833"
+  },
+  "targets": {
+    "target_f1_setup_a": 0.97,
+    "target_latency_ms": 1000,
+    "models": ["Logistic Regression", "Decision Tree", "Random Forest", "XGBoost"]
+  },
+  "dataset": {
+    "name": "PhiUSIIL Phishing URL Dataset",
+    "source": "UCI Machine Learning Repository",
+    "year": 2024,
+    "total_rows": 235795,
+    "legitimate_count": 134850,
+    "phishing_count": 100945
+  },
+  "settings": {
+    "zero_network_feature_extraction": true,
+    "seed": 42,
+    "test_split_ratio": 0.20,
+    "cv_folds": 5
+  }
+}

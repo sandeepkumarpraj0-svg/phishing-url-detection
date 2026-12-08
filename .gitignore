@@ -1,0 +1,44 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual Environments
+venv/
+.venv/
+env/
+.env
+
+# Large raw datasets
+data/raw/*.csv
+data/raw/*.zip
+data/raw/*.tar.gz
+data/fresh_feeds/*.csv
+
+# Trained Model Binaries (except small baseline checkpoints if needed)
+models/*.pkl
+models/*.joblib
+!models/.gitkeep
+
+# SQLite database files
+data/feedback/*.db
+data/feedback/*.sqlite3
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+# Datasets (research-only, do not upload)
+data/locked/
+data/phreshphish/
+# Poora data folder (dataset + databases)
+data/
+.cache_tldextract/
+build_err.txt
+build_out.txt
+PATH_YAHAN_DAALO

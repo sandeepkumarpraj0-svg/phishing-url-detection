@@ -1,0 +1,590 @@
+{
+  "provenance": {
+    "source_script": "src/phase7_locked_eval.py",
+    "status": "COMPLETED",
+    "started_at_utc": "2026-11-29T05:14:22.954146+00:00",
+    "completed_at_utc": "2026-11-29T05:14:23.203453+00:00",
+    "is_canonical_single_run": true,
+    "requested_output": "phase7_locked_eval.json",
+    "actual_output": "phase7_locked_eval.json",
+    "locked_csv_sha256": "25cb2cca876a0c4358dc35eba5afde77d5a47b25d6d3b32ec80de562164d3dcb",
+    "chosen_variant_from_variants2_json": "v2g",
+    "domain_overlap_checks": {
+      "phreshphish_train_or_test": 0,
+      "phiusiil": 0,
+      "dev_set": 0,
+      "fresh_legit_query_urls": 0
+    },
+    "locked_total_rows": 968,
+    "threshold": 0.5,
+    "locked_rows_printed": false
+  },
+  "criteria_fixed_in_advance": {
+    "threshold": 0.5,
+    "judged_on": "point_estimates_of_chosen_variant",
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 42,
+    "min_domains_adequate_per_subtype": 40,
+    "rules": {
+      "phishing_recall_min": 0.85,
+      "homepage_fpr_max": 0.1,
+      "deep_path_fpr_max": 0.25,
+      "query_fpr_max": 0.3
+    },
+    "failure_policy": "If any criterion fails, models/model_final.pkl stays in the app and the result is reported as it is without tuning thresholds or relaxing criteria."
+  },
+  "chosen_variant": "v2g",
+  "chosen_model_evaluation": {
+    "model_key": "v2g",
+    "role": "chosen",
+    "extractor": "features_v3.py",
+    "drops": {
+      "dropped_total": 0,
+      "dropped_by_subtype": {}
+    },
+    "subtypes": {
+      "phishing": {
+        "metric": "recall",
+        "size": 280,
+        "num_domains": 258,
+        "indicative_only": false,
+        "adequacy_note": "adequate domains (>= 40 domains)",
+        "point_estimate": 0.875,
+        "ci_95_low": 0.835625,
+        "ci_95_high": 0.910714,
+        "positives_predicted": 245
+      },
+      "homepage": {
+        "metric": "fpr",
+        "size": 311,
+        "num_domains": 311,
+        "indicative_only": false,
+        "adequacy_note": "adequate domains (>= 40 domains)",
+        "point_estimate": 0.099678,
+        "ci_95_low": 0.067524,
+        "ci_95_high": 0.135048,
+        "positives_predicted": 31
+      },
+      "deep_path": {
+        "metric": "fpr",
+        "size": 308,
+        "num_domains": 63,
+        "indicative_only": false,
+        "adequacy_note": "adequate domains (>= 40 domains)",
+        "point_estimate": 0.159091,
+        "ci_95_low": 0.08306,
+        "ci_95_high": 0.246754,
+        "positives_predicted": 49
+      },
+      "query": {
+        "metric": "fpr",
+        "size": 69,
+        "num_domains": 21,
+        "indicative_only": true,
+        "adequacy_note": "indicative only (< 40 domains)",
+        "point_estimate": 0.173913,
+        "ci_95_low": 0.033871,
+        "ci_95_high": 0.35717,
+        "positives_predicted": 12
+      }
+    },
+    "overall_legit": {
+      "size": 688,
+      "num_domains": 315,
+      "indicative_only": false,
+      "adequacy_note": "adequate domains (>= 40 domains)",
+      "fpr": 0.133721,
+      "ci_95_low": 0.089812,
+      "ci_95_high": 0.180358,
+      "fp": 92
+    },
+    "overall_binary_metrics": {
+      "count": 968,
+      "benign_count": 688,
+      "phishing_count": 280,
+      "accuracy": 0.868802,
+      "precision": 0.727003,
+      "recall": 0.875,
+      "f1_score": 0.794165,
+      "roc_auc": 0.95422,
+      "fpr": 0.133721,
+      "tn": 596,
+      "fp": 92,
+      "fn": 35,
+      "tp": 245
+    },
+    "base_rate_precision_calculations": [
+      {
+        "base_rate": 0.0005,
+        "base_rate_pct": "0.05%",
+        "calculated_precision": 0.003263,
+        "note": "calculation from locked TPR and overall legit FPR, not a direct measurement"
+      },
+      {
+        "base_rate": 0.01,
+        "base_rate_pct": "1.00%",
+        "calculated_precision": 0.061998,
+        "note": "calculation from locked TPR and overall legit FPR, not a direct measurement"
+      },
+      {
+        "base_rate": 0.05,
+        "base_rate_pct": "5.00%",
+        "calculated_precision": 0.25617,
+        "note": "calculation from locked TPR and overall legit FPR, not a direct measurement"
+      }
+    ]
+  },
+  "criteria_verdict": {
+    "all_criteria_passed": true,
+    "checks": [
+      {
+        "criterion": "phishing_recall >= 85%",
+        "measured": 0.875,
+        "ci_95": [
+          0.835625,
+          0.910714
+        ],
+        "indicative_only": false,
+        "limit": 0.85,
+        "passed": true
+      },
+      {
+        "criterion": "homepage_fpr <= 10%",
+        "measured": 0.099678,
+        "ci_95": [
+          0.067524,
+          0.135048
+        ],
+        "indicative_only": false,
+        "limit": 0.1,
+        "passed": true
+      },
+      {
+        "criterion": "deep_path_fpr <= 25%",
+        "measured": 0.159091,
+        "ci_95": [
+          0.08306,
+          0.246754
+        ],
+        "indicative_only": false,
+        "limit": 0.25,
+        "passed": true
+      },
+      {
+        "criterion": "query_fpr <= 30%",
+        "measured": 0.173913,
+        "ci_95": [
+          0.033871,
+          0.35717
+        ],
+        "indicative_only": true,
+        "limit": 0.3,
+        "passed": true
+      }
+    ],
+    "deployment_outcome": "ALL_CRITERIA_PASSED",
+    "governance_statement": "All pre-registered locked-test criteria passed on point estimates."
+  },
+  "reference_evaluations": {
+    "v2d": {
+      "model_key": "v2d",
+      "role": "reference (not chosen)",
+      "extractor": "features_v2.py",
+      "drops": {
+        "dropped_total": 0,
+        "dropped_by_subtype": {}
+      },
+      "subtypes": {
+        "phishing": {
+          "metric": "recall",
+          "size": 280,
+          "num_domains": 258,
+          "indicative_only": false,
+          "adequacy_note": "adequate domains (>= 40 domains)",
+          "point_estimate": 0.882143,
+          "ci_95_low": 0.842857,
+          "ci_95_high": 0.921429,
+          "positives_predicted": 247
+        },
+        "homepage": {
+          "metric": "fpr",
+          "size": 311,
+          "num_domains": 311,
+          "indicative_only": false,
+          "adequacy_note": "adequate domains (>= 40 domains)",
+          "point_estimate": 0.093248,
+          "ci_95_low": 0.061093,
+          "ci_95_high": 0.128617,
+          "positives_predicted": 29
+        },
+        "deep_path": {
+          "metric": "fpr",
+          "size": 308,
+          "num_domains": 63,
+          "indicative_only": false,
+          "adequacy_note": "adequate domains (>= 40 domains)",
+          "point_estimate": 0.159091,
+          "ci_95_low": 0.084136,
+          "ci_95_high": 0.247526,
+          "positives_predicted": 49
+        },
+        "query": {
+          "metric": "fpr",
+          "size": 69,
+          "num_domains": 21,
+          "indicative_only": true,
+          "adequacy_note": "indicative only (< 40 domains)",
+          "point_estimate": 0.913043,
+          "ci_95_low": 0.782051,
+          "ci_95_high": 1.0,
+          "positives_predicted": 63
+        }
+      },
+      "overall_legit": {
+        "size": 688,
+        "num_domains": 315,
+        "indicative_only": false,
+        "adequacy_note": "adequate domains (>= 40 domains)",
+        "fpr": 0.204942,
+        "ci_95_low": 0.155353,
+        "ci_95_high": 0.257224,
+        "fp": 141
+      },
+      "overall_binary_metrics": {
+        "count": 968,
+        "benign_count": 688,
+        "phishing_count": 280,
+        "accuracy": 0.820248,
+        "precision": 0.636598,
+        "recall": 0.882143,
+        "f1_score": 0.739521,
+        "roc_auc": 0.920476,
+        "fpr": 0.204942,
+        "tn": 547,
+        "fp": 141,
+        "fn": 33,
+        "tp": 247
+      },
+      "base_rate_precision_calculations": [
+        {
+          "base_rate": 0.0005,
+          "base_rate_pct": "0.05%",
+          "calculated_precision": 0.002149,
+          "note": "calculation from locked TPR and overall legit FPR, not a direct measurement"
+        },
+        {
+          "base_rate": 0.01,
+          "base_rate_pct": "1.00%",
+          "calculated_precision": 0.041667,
+          "note": "calculation from locked TPR and overall legit FPR, not a direct measurement"
+        },
+        {
+          "base_rate": 0.05,
+          "base_rate_pct": "5.00%",
+          "calculated_precision": 0.184702,
+          "note": "calculation from locked TPR and overall legit FPR, not a direct measurement"
+        }
+      ]
+    },
+    "v2e": {
+      "model_key": "v2e",
+      "role": "reference (not chosen)",
+      "extractor": "features_v3.py",
+      "drops": {
+        "dropped_total": 0,
+        "dropped_by_subtype": {}
+      },
+      "subtypes": {
+        "phishing": {
+          "metric": "recall",
+          "size": 280,
+          "num_domains": 258,
+          "indicative_only": false,
+          "adequacy_note": "adequate domains (>= 40 domains)",
+          "point_estimate": 0.882143,
+          "ci_95_low": 0.842857,
+          "ci_95_high": 0.917857,
+          "positives_predicted": 247
+        },
+        "homepage": {
+          "metric": "fpr",
+          "size": 311,
+          "num_domains": 311,
+          "indicative_only": false,
+          "adequacy_note": "adequate domains (>= 40 domains)",
+          "point_estimate": 0.099678,
+          "ci_95_low": 0.067524,
+          "ci_95_high": 0.135048,
+          "positives_predicted": 31
+        },
+        "deep_path": {
+          "metric": "fpr",
+          "size": 308,
+          "num_domains": 63,
+          "indicative_only": false,
+          "adequacy_note": "adequate domains (>= 40 domains)",
+          "point_estimate": 0.172078,
+          "ci_95_low": 0.095074,
+          "ci_95_high": 0.26045,
+          "positives_predicted": 53
+        },
+        "query": {
+          "metric": "fpr",
+          "size": 69,
+          "num_domains": 21,
+          "indicative_only": true,
+          "adequacy_note": "indicative only (< 40 domains)",
+          "point_estimate": 0.173913,
+          "ci_95_low": 0.033871,
+          "ci_95_high": 0.35717,
+          "positives_predicted": 12
+        }
+      },
+      "overall_legit": {
+        "size": 688,
+        "num_domains": 315,
+        "indicative_only": false,
+        "adequacy_note": "adequate domains (>= 40 domains)",
+        "fpr": 0.139535,
+        "ci_95_low": 0.094144,
+        "ci_95_high": 0.185827,
+        "fp": 96
+      },
+      "overall_binary_metrics": {
+        "count": 968,
+        "benign_count": 688,
+        "phishing_count": 280,
+        "accuracy": 0.866736,
+        "precision": 0.720117,
+        "recall": 0.882143,
+        "f1_score": 0.792937,
+        "roc_auc": 0.954446,
+        "fpr": 0.139535,
+        "tn": 592,
+        "fp": 96,
+        "fn": 33,
+        "tp": 247
+      },
+      "base_rate_precision_calculations": [
+        {
+          "base_rate": 0.0005,
+          "base_rate_pct": "0.05%",
+          "calculated_precision": 0.003153,
+          "note": "calculation from locked TPR and overall legit FPR, not a direct measurement"
+        },
+        {
+          "base_rate": 0.01,
+          "base_rate_pct": "1.00%",
+          "calculated_precision": 0.060026,
+          "note": "calculation from locked TPR and overall legit FPR, not a direct measurement"
+        },
+        {
+          "base_rate": 0.05,
+          "base_rate_pct": "5.00%",
+          "calculated_precision": 0.249665,
+          "note": "calculation from locked TPR and overall legit FPR, not a direct measurement"
+        }
+      ]
+    },
+    "v2a": {
+      "model_key": "v2a",
+      "role": "reference (not chosen)",
+      "extractor": "features.py",
+      "drops": {
+        "dropped_total": 0,
+        "dropped_by_subtype": {}
+      },
+      "subtypes": {
+        "phishing": {
+          "metric": "recall",
+          "size": 280,
+          "num_domains": 258,
+          "indicative_only": false,
+          "adequacy_note": "adequate domains (>= 40 domains)",
+          "point_estimate": 0.903571,
+          "ci_95_low": 0.867857,
+          "ci_95_high": 0.939286,
+          "positives_predicted": 253
+        },
+        "homepage": {
+          "metric": "fpr",
+          "size": 311,
+          "num_domains": 311,
+          "indicative_only": false,
+          "adequacy_note": "adequate domains (>= 40 domains)",
+          "point_estimate": 0.257235,
+          "ci_95_low": 0.212219,
+          "ci_95_high": 0.308682,
+          "positives_predicted": 80
+        },
+        "deep_path": {
+          "metric": "fpr",
+          "size": 308,
+          "num_domains": 63,
+          "indicative_only": false,
+          "adequacy_note": "adequate domains (>= 40 domains)",
+          "point_estimate": 0.175325,
+          "ci_95_low": 0.090315,
+          "ci_95_high": 0.270374,
+          "positives_predicted": 54
+        },
+        "query": {
+          "metric": "fpr",
+          "size": 69,
+          "num_domains": 21,
+          "indicative_only": true,
+          "adequacy_note": "indicative only (< 40 domains)",
+          "point_estimate": 0.898551,
+          "ci_95_low": 0.791612,
+          "ci_95_high": 1.0,
+          "positives_predicted": 62
+        }
+      },
+      "overall_legit": {
+        "size": 688,
+        "num_domains": 315,
+        "indicative_only": false,
+        "adequacy_note": "adequate domains (>= 40 domains)",
+        "fpr": 0.284884,
+        "ci_95_low": 0.230872,
+        "ci_95_high": 0.33693,
+        "fp": 196
+      },
+      "overall_binary_metrics": {
+        "count": 968,
+        "benign_count": 688,
+        "phishing_count": 280,
+        "accuracy": 0.769628,
+        "precision": 0.563474,
+        "recall": 0.903571,
+        "f1_score": 0.694102,
+        "roc_auc": 0.8858,
+        "fpr": 0.284884,
+        "tn": 492,
+        "fp": 196,
+        "fn": 27,
+        "tp": 253
+      },
+      "base_rate_precision_calculations": [
+        {
+          "base_rate": 0.0005,
+          "base_rate_pct": "0.05%",
+          "calculated_precision": 0.001584,
+          "note": "calculation from locked TPR and overall legit FPR, not a direct measurement"
+        },
+        {
+          "base_rate": 0.01,
+          "base_rate_pct": "1.00%",
+          "calculated_precision": 0.031043,
+          "note": "calculation from locked TPR and overall legit FPR, not a direct measurement"
+        },
+        {
+          "base_rate": 0.05,
+          "base_rate_pct": "5.00%",
+          "calculated_precision": 0.143052,
+          "note": "calculation from locked TPR and overall legit FPR, not a direct measurement"
+        }
+      ]
+    },
+    "model_final": {
+      "model_key": "model_final",
+      "role": "reference (not chosen)",
+      "extractor": "features.py",
+      "drops": {
+        "dropped_total": 0,
+        "dropped_by_subtype": {}
+      },
+      "subtypes": {
+        "phishing": {
+          "metric": "recall",
+          "size": 280,
+          "num_domains": 258,
+          "indicative_only": false,
+          "adequacy_note": "adequate domains (>= 40 domains)",
+          "point_estimate": 0.992857,
+          "ci_95_low": 0.982143,
+          "ci_95_high": 1.0,
+          "positives_predicted": 278
+        },
+        "homepage": {
+          "metric": "fpr",
+          "size": 311,
+          "num_domains": 311,
+          "indicative_only": false,
+          "adequacy_note": "adequate domains (>= 40 domains)",
+          "point_estimate": 0.350482,
+          "ci_95_low": 0.292605,
+          "ci_95_high": 0.405145,
+          "positives_predicted": 109
+        },
+        "deep_path": {
+          "metric": "fpr",
+          "size": 308,
+          "num_domains": 63,
+          "indicative_only": false,
+          "adequacy_note": "adequate domains (>= 40 domains)",
+          "point_estimate": 0.840909,
+          "ci_95_low": 0.762353,
+          "ci_95_high": 0.908504,
+          "positives_predicted": 259
+        },
+        "query": {
+          "metric": "fpr",
+          "size": 69,
+          "num_domains": 21,
+          "indicative_only": true,
+          "adequacy_note": "indicative only (< 40 domains)",
+          "point_estimate": 0.971014,
+          "ci_95_low": 0.929577,
+          "ci_95_high": 1.0,
+          "positives_predicted": 67
+        }
+      },
+      "overall_legit": {
+        "size": 688,
+        "num_domains": 315,
+        "indicative_only": false,
+        "adequacy_note": "adequate domains (>= 40 domains)",
+        "fpr": 0.632267,
+        "ci_95_low": 0.575655,
+        "ci_95_high": 0.682796,
+        "fp": 435
+      },
+      "overall_binary_metrics": {
+        "count": 968,
+        "benign_count": 688,
+        "phishing_count": 280,
+        "accuracy": 0.548554,
+        "precision": 0.389902,
+        "recall": 0.992857,
+        "f1_score": 0.559919,
+        "roc_auc": 0.928992,
+        "fpr": 0.632267,
+        "tn": 253,
+        "fp": 435,
+        "fn": 2,
+        "tp": 278
+      },
+      "base_rate_precision_calculations": [
+        {
+          "base_rate": 0.0005,
+          "base_rate_pct": "0.05%",
+          "calculated_precision": 0.000785,
+          "note": "calculation from locked TPR and overall legit FPR, not a direct measurement"
+        },
+        {
+          "base_rate": 0.01,
+          "base_rate_pct": "1.00%",
+          "calculated_precision": 0.015614,
+          "note": "calculation from locked TPR and overall legit FPR, not a direct measurement"
+        },
+        {
+          "base_rate": 0.05,
+          "base_rate_pct": "5.00%",
+          "calculated_precision": 0.076339,
+          "note": "calculation from locked TPR and overall legit FPR, not a direct measurement"
+        }
+      ]
+    }
+  }
+}

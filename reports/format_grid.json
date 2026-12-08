@@ -1,0 +1,113 @@
+{
+  "provenance": {
+    "source_script": "src/phase6_format_grid.py",
+    "date": "2026-11-25",
+    "fresh_dataset": "data/fresh_feeds/fresh_headline_balanced.csv (sub_type == 'legit_homepage')",
+    "cv": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)",
+    "group_extractor": "tldextract(include_psl_private_domains=True)",
+    "fresh_sample_weight": 50.0,
+    "threshold": 0.5,
+    "held_out_counts_per_fold": [
+      30,
+      30,
+      30,
+      30,
+      30
+    ],
+    "note": "The www. variants (https://www.d/ and https://www.d) are constructed strings, not verified URLs."
+  },
+  "variants": {
+    "https://d/": {
+      "is_constructed_www": false,
+      "fpr_per_fold": [
+        0.133333,
+        0.1,
+        0.1,
+        0.1,
+        0.2
+      ],
+      "fpr_mean": 0.126667,
+      "fpr_std": 0.038873,
+      "fpr_pct_display": "12.67% +/- 3.89%",
+      "mean_p_per_fold": [
+        0.196156,
+        0.173651,
+        0.158365,
+        0.178255,
+        0.240437
+      ],
+      "mean_p_mean": 0.189373,
+      "mean_p_std": 0.028234,
+      "mean_p_display": "0.1894 +/- 0.0282"
+    },
+    "https://d": {
+      "is_constructed_www": false,
+      "fpr_per_fold": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "fpr_mean": 1.0,
+      "fpr_std": 0.0,
+      "fpr_pct_display": "100.00% +/- 0.00%",
+      "mean_p_per_fold": [
+        0.995605,
+        0.979443,
+        0.990141,
+        0.988179,
+        0.994408
+      ],
+      "mean_p_mean": 0.989555,
+      "mean_p_std": 0.005738,
+      "mean_p_display": "0.9896 +/- 0.0057"
+    },
+    "https://www.d/": {
+      "is_constructed_www": true,
+      "fpr_per_fold": [
+        1.0,
+        1.0,
+        0.966667,
+        1.0,
+        0.966667
+      ],
+      "fpr_mean": 0.986667,
+      "fpr_std": 0.01633,
+      "fpr_pct_display": "98.67% +/- 1.63%",
+      "mean_p_per_fold": [
+        0.930124,
+        0.961027,
+        0.947229,
+        0.934205,
+        0.932454
+      ],
+      "mean_p_mean": 0.941008,
+      "mean_p_std": 0.011639,
+      "mean_p_display": "0.9410 +/- 0.0116"
+    },
+    "https://www.d": {
+      "is_constructed_www": true,
+      "fpr_per_fold": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fpr_mean": 0.0,
+      "fpr_std": 0.0,
+      "fpr_pct_display": "0.00% +/- 0.00%",
+      "mean_p_per_fold": [
+        0.002599,
+        0.015206,
+        0.003796,
+        0.003294,
+        0.002976
+      ],
+      "mean_p_mean": 0.005574,
+      "mean_p_std": 0.004832,
+      "mean_p_display": "0.0056 +/- 0.0048"
+    }
+  }
+}

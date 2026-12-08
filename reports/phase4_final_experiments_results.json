@@ -1,0 +1,109 @@
+{
+  "provenance": {
+    "source_script": "src/phase4_final_experiments.py",
+    "execution_log": ".system_generated/tasks/task-810.log",
+    "date": "2026-11-24"
+  },
+  "g8_evasion": {
+    "Unmutated Baseline Phishing": {
+      "mean_recall": 98.67,
+      "std_recall": 1.25,
+      "evasion_impact_pct": 0.0,
+      "folds": [100.0, 98.33, 98.33, 96.67, 100.0]
+    },
+    "Mutation A: Prepend/Ensure HTTPS": {
+      "mean_recall": 98.0,
+      "std_recall": 1.94,
+      "evasion_impact_pct": -0.67,
+      "folds": [100.0, 96.67, 98.33, 95.0, 100.0]
+    },
+    "Mutation B: Prepend 'www.' Subdomain": {
+      "mean_recall": 99.67,
+      "std_recall": 0.67,
+      "evasion_impact_pct": 1.0,
+      "folds": [100.0, 100.0, 100.0, 98.33, 100.0]
+    },
+    "Mutation C: Add Benign Path (/about)": {
+      "mean_recall": 99.33,
+      "std_recall": 0.82,
+      "evasion_impact_pct": 0.67,
+      "folds": [100.0, 98.33, 100.0, 98.33, 100.0]
+    },
+    "Mutation D: Add Hyphen Brand ('paypal-')": {
+      "mean_recall": 99.67,
+      "std_recall": 0.67,
+      "evasion_impact_pct": 1.0,
+      "folds": [100.0, 98.33, 100.0, 100.0, 100.0]
+    },
+    "Mutation E: Strip Root Trailing '/'": {
+      "mean_recall": 87.67,
+      "std_recall": 3.43,
+      "evasion_impact_pct": -11.0,
+      "folds": [88.33, 90.0, 81.67, 91.67, 86.67]
+    }
+  },
+  "shortcut_ablation_w50_cv": {
+    "Held-Out Fresh F1-Score (%)": {
+      "full_17": "84.18% +/- 2.56%",
+      "ablated_15": "80.61% +/- 1.08%",
+      "delta": "-3.57%"
+    },
+    "Held-Out Legit Home FPR (%)": {
+      "full_17": "12.67% +/- 3.89%",
+      "ablated_15": "14.00% +/- 3.27%",
+      "delta": "+1.33%"
+    },
+    "Held-Out Legit Deep FPR (%)": {
+      "full_17": "59.33% +/- 14.82%",
+      "ablated_15": "73.33% +/- 6.99%",
+      "delta": "+14.00%"
+    },
+    "Historical PhiUSIIL F1-Score (%)": {
+      "full_17": "99.21% +/- 0.02%",
+      "ablated_15": "98.80% +/- 0.03%",
+      "delta": "-0.41%"
+    }
+  },
+  "g3_noise_w10_cv": {
+    "0% Noise": {
+      "fresh_f1": "80.79% +/- 1.66%",
+      "overall_legit_fpr": "46.67% +/- 5.06%",
+      "legit_home_fpr": "25.33% +/- 4.52%",
+      "legit_deep_fpr": "68.00% +/- 9.57%",
+      "phiusiil_f1": "99.33% +/- 0.01%"
+    },
+    "5% Noise": {
+      "fresh_f1": "80.42% +/- 1.88%",
+      "overall_legit_fpr": "47.33% +/- 6.20%",
+      "legit_home_fpr": "26.00% +/- 4.42%",
+      "legit_deep_fpr": "68.67% +/- 12.75%",
+      "phiusiil_f1": "99.34% +/- 0.02%"
+    },
+    "10% Noise": {
+      "fresh_f1": "79.28% +/- 2.52%",
+      "overall_legit_fpr": "51.00% +/- 8.47%",
+      "legit_home_fpr": "30.67% +/- 8.54%",
+      "legit_deep_fpr": "71.33% +/- 16.94%",
+      "phiusiil_f1": "99.37% +/- 0.01%"
+    },
+    "20% Noise": {
+      "fresh_f1": "75.21% +/- 2.81%",
+      "overall_legit_fpr": "62.33% +/- 9.29%",
+      "legit_home_fpr": "48.00% +/- 8.59%",
+      "legit_deep_fpr": "76.67% +/- 14.14%",
+      "phiusiil_f1": "99.42% +/- 0.03%"
+    }
+  },
+  "g5_latency": {
+    "source_file": "src/phase4_final_experiments.py",
+    "single_url_feature_extraction_ms": 0.0643,
+    "single_url_inference_ms": 5.7832,
+    "single_url_total_mean_ms": 5.8475,
+    "single_url_p95_ms": 8.9281,
+    "batch_amortized_feature_extraction_ms": 0.0284,
+    "batch_amortized_inference_ms": 0.0056,
+    "batch_amortized_total_ms": 0.034,
+    "webpage_fetch_assumption_ms": "500 - 2,000 ms (assumption, not measured)",
+    "machine_dependent_note": "Latency is machine-dependent."
+  }
+}

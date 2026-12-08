@@ -1,0 +1,99 @@
+{
+  "dataset_name": "PhiUSIIL Phishing URL Dataset",
+  "total_records": 235795,
+  "total_columns": 56,
+  "class_breakdown": {
+    "legitimate_count": 134850,
+    "legitimate_percent": 57.19,
+    "phishing_count": 100945,
+    "phishing_percent": 42.81,
+    "imbalance_ratio": 1.34
+  },
+  "missing_values": 0,
+  "setup_a_features_count": 18,
+  "setup_b_features_count": 28,
+  "unique_domains": 220086,
+  "domain_diversity_ratio": 0.9334,
+  "lexical_stats": {
+    "URLLength": {
+      "legit_mean": 26.229,
+      "legit_median": 26.0,
+      "legit_std": 4.816,
+      "phish_mean": 45.72,
+      "phish_median": 34.0,
+      "phish_std": 61.146
+    },
+    "DomainLength": {
+      "legit_mean": 19.229,
+      "legit_median": 19.0,
+      "legit_std": 4.816,
+      "phish_mean": 24.465,
+      "phish_median": 22.0,
+      "phish_std": 12.204
+    },
+    "NoOfSubDomain": {
+      "legit_mean": 1.162,
+      "legit_median": 1.0,
+      "legit_std": 0.404,
+      "phish_mean": 1.169,
+      "phish_median": 1.0,
+      "phish_std": 0.791
+    },
+    "LetterRatioInURL": {
+      "legit_mean": 0.477,
+      "legit_median": 0.48,
+      "legit_std": 0.095,
+      "phish_mean": 0.568,
+      "phish_median": 0.577,
+      "phish_std": 0.136
+    },
+    "DegitRatioInURL": {
+      "legit_mean": 0.002,
+      "legit_median": 0.0,
+      "legit_std": 0.015,
+      "phish_mean": 0.064,
+      "phish_median": 0.0,
+      "phish_std": 0.096
+    },
+    "SpacialCharRatioInURL": {
+      "legit_mean": 0.048,
+      "legit_median": 0.042,
+      "legit_std": 0.019,
+      "phish_mean": 0.083,
+      "phish_median": 0.08,
+      "phish_std": 0.036
+    }
+  },
+  "flag_stats": {
+    "IsHTTPS": {
+      "legitimate_pct": 100.0,
+      "phishing_pct": 49.22
+    },
+    "IsDomainIP": {
+      "legitimate_pct": 0.0,
+      "phishing_pct": 0.63
+    },
+    "HasObfuscation": {
+      "legitimate_pct": 0.0,
+      "phishing_pct": 0.48
+    }
+  },
+  "top_correlations": {
+    "IsHTTPS": 0.6091,
+    "SpacialCharRatioInURL": 0.5335,
+    "DegitRatioInURL": 0.432,
+    "LetterRatioInURL": 0.3678,
+    "NoOfOtherSpecialCharsInURL": 0.3589,
+    "DomainLength": 0.2832,
+    "NoOfLettersInURL": 0.2581,
+    "URLLength": 0.2334,
+    "NoOfDegitsInURL": 0.178,
+    "NoOfQMarkInURL": 0.1756
+  },
+  "figures": [
+    "reports\\figures\\01_class_distribution.png",
+    "reports\\figures\\02_url_domain_length_boxplots.png",
+    "reports\\figures\\03_security_flags_comparison.png",
+    "reports\\figures\\04_top_feature_correlations.png"
+  ]
+}

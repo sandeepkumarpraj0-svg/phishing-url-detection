@@ -1,0 +1,794 @@
+{
+  "provenance": {
+    "source_script": "src/phase7_variants.py",
+    "generated_at_utc": "2026-11-28T13:01:07.719780+00:00",
+    "threshold": 0.5,
+    "dev_set_path": "data/fresh_feeds/fresh_headline_balanced.csv",
+    "locked_test_read": false,
+    "notes": [
+      "Dev set (600 URLs) was used solely for variant evaluation and selection.",
+      "Final claims will come only from the locked test set.",
+      "No query-string benign URLs exist in any training data (PhreshPhish benign: 0.02%, PhiUSIIL benign: 0%)."
+    ]
+  },
+  "training_mix_and_drops": {
+    "phreshphish_fit_raw": 448429,
+    "phreshphish_val_raw": 49826,
+    "phiusiil_sampled_for_v2b_v2d": {
+      "benign": 100000,
+      "phishing": 100000,
+      "unsampled_benign": 34850,
+      "unsampled_phishing": 945
+    },
+    "augmentation": {
+      "original_fit_rows": 648429,
+      "eligible_bare_or_root_rows": 288065,
+      "augmented_rows_added": 864195,
+      "total_augmented_fit_rows": 1512624
+    },
+    "drops": {
+      "phreshphish_fit_v1": {
+        "dropped_total": 1,
+        "dropped_by_label": {
+          "benign": 0,
+          "phish": 1
+        },
+        "examples": [
+          {
+            "url": "https://npaiaajvaxrjmmhagh.com\u2215[-randomstring1-]\u2215[-randomstring2-]\u2215[-randomstring3-]@npaiaajvaxrjmmhagh.\ud835\udd67\ud835\udd5a\ud835\udd63\ud835\udd61\ud835\udd5e\ud835\udd60\ud835\udd5b.cn/caonima=[-randomstring4-].co.jp/",
+            "label": "phish",
+            "error_type": "ValueError",
+            "error": "'npaiaajvaxrjmmhagh.\ud835\udd67\ud835\udd5a\ud835\udd63\ud835\udd61\ud835\udd5e\ud835\udd60\ud835\udd5b.cn' does not appear to be an IPv4 or IPv6 address"
+          }
+        ]
+      },
+      "phreshphish_val_v1": {
+        "dropped_total": 0,
+        "dropped_by_label": {
+          "benign": 0,
+          "phish": 0
+        },
+        "examples": []
+      },
+      "phreshphish_test_v1": {
+        "dropped_total": 0,
+        "dropped_by_label": {
+          "benign": 0,
+          "phish": 0
+        },
+        "examples": []
+      },
+      "phreshphish_fit_v2": {
+        "dropped_total": 0,
+        "dropped_by_label": {
+          "benign": 0,
+          "phish": 0
+        },
+        "examples": []
+      },
+      "phreshphish_val_v2": {
+        "dropped_total": 0,
+        "dropped_by_label": {
+          "benign": 0,
+          "phish": 0
+        },
+        "examples": []
+      },
+      "phreshphish_test_v2": {
+        "dropped_total": 0,
+        "dropped_by_label": {
+          "benign": 0,
+          "phish": 0
+        },
+        "examples": []
+      },
+      "mix_v1": {
+        "dropped_total": 1,
+        "dropped_by_label": {
+          "benign": 0,
+          "phish": 1
+        },
+        "examples": [
+          {
+            "url": "https://npaiaajvaxrjmmhagh.com\u2215[-randomstring1-]\u2215[-randomstring2-]\u2215[-randomstring3-]@npaiaajvaxrjmmhagh.\ud835\udd67\ud835\udd5a\ud835\udd63\ud835\udd61\ud835\udd5e\ud835\udd60\ud835\udd5b.cn/caonima=[-randomstring4-].co.jp/",
+            "label": "phish",
+            "error_type": "ValueError",
+            "error": "'npaiaajvaxrjmmhagh.\ud835\udd67\ud835\udd5a\ud835\udd63\ud835\udd61\ud835\udd5e\ud835\udd60\ud835\udd5b.cn' does not appear to be an IPv4 or IPv6 address"
+          }
+        ]
+      },
+      "mix_v2": {
+        "dropped_total": 0,
+        "dropped_by_label": {
+          "benign": 0,
+          "phish": 0
+        },
+        "examples": []
+      }
+    }
+  },
+  "phreshphish_val_f1": {
+    "v2a": 0.761999,
+    "v2b": 0.762488,
+    "v2c": 0.769443,
+    "v2d": 0.758084
+  },
+  "phreshphish_test_all": {
+    "v2a": {
+      "count": 168060,
+      "benign_count": 91260,
+      "phishing_count": 76800,
+      "accuracy": 0.917369,
+      "precision": 0.925669,
+      "recall": 0.890703,
+      "f1_score": 0.907849,
+      "roc_auc": 0.971687,
+      "fpr": 0.060191,
+      "tn": 85767,
+      "fp": 5493,
+      "fn": 8394,
+      "tp": 68406
+    },
+    "v2b": {
+      "count": 168060,
+      "benign_count": 91260,
+      "phishing_count": 76800,
+      "accuracy": 0.88995,
+      "precision": 0.937417,
+      "recall": 0.81349,
+      "f1_score": 0.871067,
+      "roc_auc": 0.955097,
+      "fpr": 0.045705,
+      "tn": 87089,
+      "fp": 4171,
+      "fn": 14324,
+      "tp": 62476
+    },
+    "v2c": {
+      "count": 168060,
+      "benign_count": 91260,
+      "phishing_count": 76800,
+      "accuracy": 0.899173,
+      "precision": 0.933675,
+      "recall": 0.838958,
+      "f1_score": 0.883786,
+      "roc_auc": 0.960204,
+      "fpr": 0.050153,
+      "tn": 86683,
+      "fp": 4577,
+      "fn": 12368,
+      "tp": 64432
+    },
+    "v2d": {
+      "count": 168060,
+      "benign_count": 91260,
+      "phishing_count": 76800,
+      "accuracy": 0.894669,
+      "precision": 0.929292,
+      "recall": 0.832878,
+      "f1_score": 0.878447,
+      "roc_auc": 0.950658,
+      "fpr": 0.053331,
+      "tn": 86393,
+      "fp": 4867,
+      "fn": 12835,
+      "tp": 63965
+    }
+  },
+  "phreshphish_test_domain_disjoint": {
+    "v2a": {
+      "count": 85547,
+      "benign_count": 29019,
+      "phishing_count": 56528,
+      "accuracy": 0.878593,
+      "precision": 0.929452,
+      "recall": 0.883314,
+      "f1_score": 0.905796,
+      "roc_auc": 0.950932,
+      "fpr": 0.130604,
+      "tn": 25229,
+      "fp": 3790,
+      "fn": 6596,
+      "tp": 49932
+    },
+    "v2b": {
+      "count": 85547,
+      "benign_count": 29019,
+      "phishing_count": 56528,
+      "accuracy": 0.845617,
+      "precision": 0.949995,
+      "recall": 0.808944,
+      "f1_score": 0.873814,
+      "roc_auc": 0.927139,
+      "fpr": 0.082946,
+      "tn": 26612,
+      "fp": 2407,
+      "fn": 10800,
+      "tp": 45728
+    },
+    "v2c": {
+      "count": 85547,
+      "benign_count": 29019,
+      "phishing_count": 56528,
+      "accuracy": 0.849521,
+      "precision": 0.94476,
+      "recall": 0.820231,
+      "f1_score": 0.878102,
+      "roc_auc": 0.931757,
+      "fpr": 0.093422,
+      "tn": 26308,
+      "fp": 2711,
+      "fn": 10162,
+      "tp": 46366
+    },
+    "v2d": {
+      "count": 85547,
+      "benign_count": 29019,
+      "phishing_count": 56528,
+      "accuracy": 0.850258,
+      "precision": 0.947454,
+      "recall": 0.818798,
+      "f1_score": 0.87844,
+      "roc_auc": 0.925115,
+      "fpr": 0.088459,
+      "tn": 26452,
+      "fp": 2567,
+      "fn": 10243,
+      "tp": 46285
+    }
+  },
+  "phiusiil_eval": {
+    "v2a": {
+      "evaluation_scope": "all_phiusiil_rows (model not trained on PhiUSIIL)",
+      "benign_count": 134850,
+      "phishing_count": 100945,
+      "benign_fpr": 1.0,
+      "phishing_recall": 0.916123
+    },
+    "v2b": {
+      "evaluation_scope": "unsampled_holdout_not_in_training_sample",
+      "benign_count": 34850,
+      "phishing_count": 945,
+      "benign_fpr": 0.07957,
+      "phishing_recall": 0.910053
+    },
+    "v2c": {
+      "evaluation_scope": "all_phiusiil_rows (model not trained on PhiUSIIL)",
+      "benign_count": 134850,
+      "phishing_count": 100945,
+      "benign_fpr": 0.146073,
+      "phishing_recall": 0.898152
+    },
+    "v2d": {
+      "evaluation_scope": "unsampled_holdout_not_in_training_sample",
+      "benign_count": 34850,
+      "phishing_count": 945,
+      "benign_fpr": 0.035065,
+      "phishing_recall": 0.926984
+    }
+  },
+  "dev_set_eval": {
+    "v2a": {
+      "full_set": {
+        "sizes": {
+          "total": 600,
+          "phishing": 300,
+          "legit_homepage": 150,
+          "legit_deep_path": 150
+        },
+        "overall": {
+          "count": 600,
+          "benign_count": 300,
+          "phishing_count": 300,
+          "accuracy": 0.896667,
+          "precision": 0.876582,
+          "recall": 0.923333,
+          "f1_score": 0.899351,
+          "roc_auc": 0.956917,
+          "fpr": 0.13,
+          "tn": 261,
+          "fp": 39,
+          "fn": 23,
+          "tp": 277
+        },
+        "phishing_recall": 0.923333,
+        "homepage_fpr": 0.133333,
+        "deep_path_fpr": 0.126667
+      },
+      "unseen_domains_not_in_any_training_data": {
+        "sizes": {
+          "total": 379,
+          "phishing": 285,
+          "legit_homepage": 71,
+          "legit_deep_path": 23
+        },
+        "overall": {
+          "count": 379,
+          "benign_count": 94,
+          "phishing_count": 285,
+          "accuracy": 0.891821,
+          "precision": 0.929577,
+          "recall": 0.926316,
+          "f1_score": 0.927944,
+          "roc_auc": 0.94623,
+          "fpr": 0.212766,
+          "tn": 74,
+          "fp": 20,
+          "fn": 21,
+          "tp": 264
+        },
+        "phishing_recall": 0.926316,
+        "homepage_fpr": 0.183099,
+        "deep_path_fpr": 0.304348
+      }
+    },
+    "v2b": {
+      "full_set": {
+        "sizes": {
+          "total": 600,
+          "phishing": 300,
+          "legit_homepage": 150,
+          "legit_deep_path": 150
+        },
+        "overall": {
+          "count": 600,
+          "benign_count": 300,
+          "phishing_count": 300,
+          "accuracy": 0.911667,
+          "precision": 0.924399,
+          "recall": 0.896667,
+          "f1_score": 0.910321,
+          "roc_auc": 0.976706,
+          "fpr": 0.073333,
+          "tn": 278,
+          "fp": 22,
+          "fn": 31,
+          "tp": 269
+        },
+        "phishing_recall": 0.896667,
+        "homepage_fpr": 0.013333,
+        "deep_path_fpr": 0.133333
+      },
+      "unseen_domains_not_in_any_training_data": {
+        "sizes": {
+          "total": 377,
+          "phishing": 285,
+          "legit_homepage": 69,
+          "legit_deep_path": 23
+        },
+        "overall": {
+          "count": 377,
+          "benign_count": 92,
+          "phishing_count": 285,
+          "accuracy": 0.899204,
+          "precision": 0.966038,
+          "recall": 0.898246,
+          "f1_score": 0.930909,
+          "roc_auc": 0.970728,
+          "fpr": 0.097826,
+          "tn": 83,
+          "fp": 9,
+          "fn": 29,
+          "tp": 256
+        },
+        "phishing_recall": 0.898246,
+        "homepage_fpr": 0.014493,
+        "deep_path_fpr": 0.347826
+      }
+    },
+    "v2c": {
+      "full_set": {
+        "sizes": {
+          "total": 600,
+          "phishing": 300,
+          "legit_homepage": 150,
+          "legit_deep_path": 150
+        },
+        "overall": {
+          "count": 600,
+          "benign_count": 300,
+          "phishing_count": 300,
+          "accuracy": 0.923333,
+          "precision": 0.929054,
+          "recall": 0.916667,
+          "f1_score": 0.922819,
+          "roc_auc": 0.963339,
+          "fpr": 0.07,
+          "tn": 279,
+          "fp": 21,
+          "fn": 25,
+          "tp": 275
+        },
+        "phishing_recall": 0.916667,
+        "homepage_fpr": 0.113333,
+        "deep_path_fpr": 0.026667
+      },
+      "unseen_domains_not_in_any_training_data": {
+        "sizes": {
+          "total": 379,
+          "phishing": 285,
+          "legit_homepage": 71,
+          "legit_deep_path": 23
+        },
+        "overall": {
+          "count": 379,
+          "benign_count": 94,
+          "phishing_count": 285,
+          "accuracy": 0.905013,
+          "precision": 0.952727,
+          "recall": 0.919298,
+          "f1_score": 0.935714,
+          "roc_auc": 0.951064,
+          "fpr": 0.138298,
+          "tn": 81,
+          "fp": 13,
+          "fn": 23,
+          "tp": 262
+        },
+        "phishing_recall": 0.919298,
+        "homepage_fpr": 0.15493,
+        "deep_path_fpr": 0.086957
+      }
+    },
+    "v2d": {
+      "full_set": {
+        "sizes": {
+          "total": 600,
+          "phishing": 300,
+          "legit_homepage": 150,
+          "legit_deep_path": 150
+        },
+        "overall": {
+          "count": 600,
+          "benign_count": 300,
+          "phishing_count": 300,
+          "accuracy": 0.943333,
+          "precision": 0.96831,
+          "recall": 0.916667,
+          "f1_score": 0.941781,
+          "roc_auc": 0.982761,
+          "fpr": 0.03,
+          "tn": 291,
+          "fp": 9,
+          "fn": 25,
+          "tp": 275
+        },
+        "phishing_recall": 0.916667,
+        "homepage_fpr": 0.013333,
+        "deep_path_fpr": 0.046667
+      },
+      "unseen_domains_not_in_any_training_data": {
+        "sizes": {
+          "total": 377,
+          "phishing": 285,
+          "legit_homepage": 69,
+          "legit_deep_path": 23
+        },
+        "overall": {
+          "count": 377,
+          "benign_count": 92,
+          "phishing_count": 285,
+          "accuracy": 0.925729,
+          "precision": 0.981273,
+          "recall": 0.919298,
+          "f1_score": 0.949275,
+          "roc_auc": 0.97704,
+          "fpr": 0.054348,
+          "tn": 87,
+          "fp": 5,
+          "fn": 23,
+          "tp": 262
+        },
+        "phishing_recall": 0.919298,
+        "homepage_fpr": 0.014493,
+        "deep_path_fpr": 0.173913
+      }
+    }
+  },
+  "format_grid_eval": {
+    "v2a": {
+      "https://d/": {
+        "is_constructed_www": false,
+        "string_note": "non-www string",
+        "count": 150,
+        "fpr_at_050": 0.133333,
+        "mean_p_phish": 0.334711
+      },
+      "https://d": {
+        "is_constructed_www": false,
+        "string_note": "non-www string",
+        "count": 150,
+        "fpr_at_050": 1.0,
+        "mean_p_phish": 0.981531
+      },
+      "https://www.d/": {
+        "is_constructed_www": true,
+        "string_note": "constructed string, not a verified URL",
+        "count": 150,
+        "fpr_at_050": 0.2,
+        "mean_p_phish": 0.390325
+      },
+      "https://www.d": {
+        "is_constructed_www": true,
+        "string_note": "constructed string, not a verified URL",
+        "count": 150,
+        "fpr_at_050": 1.0,
+        "mean_p_phish": 0.991643
+      }
+    },
+    "v2b": {
+      "https://d/": {
+        "is_constructed_www": false,
+        "string_note": "non-www string",
+        "count": 150,
+        "fpr_at_050": 0.013333,
+        "mean_p_phish": 0.075642
+      },
+      "https://d": {
+        "is_constructed_www": false,
+        "string_note": "non-www string",
+        "count": 150,
+        "fpr_at_050": 0.013333,
+        "mean_p_phish": 0.074879
+      },
+      "https://www.d/": {
+        "is_constructed_www": true,
+        "string_note": "constructed string, not a verified URL",
+        "count": 150,
+        "fpr_at_050": 0.04,
+        "mean_p_phish": 0.135703
+      },
+      "https://www.d": {
+        "is_constructed_www": true,
+        "string_note": "constructed string, not a verified URL",
+        "count": 150,
+        "fpr_at_050": 0.033333,
+        "mean_p_phish": 0.134032
+      }
+    },
+    "v2c": {
+      "https://d/": {
+        "is_constructed_www": false,
+        "string_note": "non-www string",
+        "count": 150,
+        "fpr_at_050": 0.113333,
+        "mean_p_phish": 0.293561
+      },
+      "https://d": {
+        "is_constructed_www": false,
+        "string_note": "non-www string",
+        "count": 150,
+        "fpr_at_050": 0.113333,
+        "mean_p_phish": 0.293561
+      },
+      "https://www.d/": {
+        "is_constructed_www": true,
+        "string_note": "constructed string, not a verified URL",
+        "count": 150,
+        "fpr_at_050": 0.113333,
+        "mean_p_phish": 0.293561
+      },
+      "https://www.d": {
+        "is_constructed_www": true,
+        "string_note": "constructed string, not a verified URL",
+        "count": 150,
+        "fpr_at_050": 0.113333,
+        "mean_p_phish": 0.293561
+      }
+    },
+    "v2d": {
+      "https://d/": {
+        "is_constructed_www": false,
+        "string_note": "non-www string",
+        "count": 150,
+        "fpr_at_050": 0.013333,
+        "mean_p_phish": 0.073267
+      },
+      "https://d": {
+        "is_constructed_www": false,
+        "string_note": "non-www string",
+        "count": 150,
+        "fpr_at_050": 0.013333,
+        "mean_p_phish": 0.073267
+      },
+      "https://www.d/": {
+        "is_constructed_www": true,
+        "string_note": "constructed string, not a verified URL",
+        "count": 150,
+        "fpr_at_050": 0.013333,
+        "mean_p_phish": 0.073267
+      },
+      "https://www.d": {
+        "is_constructed_www": true,
+        "string_note": "constructed string, not a verified URL",
+        "count": 150,
+        "fpr_at_050": 0.013333,
+        "mean_p_phish": 0.073267
+      }
+    }
+  },
+  "base_rate_precision_calculations": {
+    "v2a": [
+      {
+        "base_rate": 0.0005,
+        "base_rate_pct": "0.05%",
+        "calculated_precision": 0.007348,
+        "note": "calculation from measured TPR and FPR on PhreshPhish test, not a direct measurement"
+      },
+      {
+        "base_rate": 0.01,
+        "base_rate_pct": "1.00%",
+        "calculated_precision": 0.130037,
+        "note": "calculation from measured TPR and FPR on PhreshPhish test, not a direct measurement"
+      },
+      {
+        "base_rate": 0.05,
+        "base_rate_pct": "5.00%",
+        "calculated_precision": 0.437836,
+        "note": "calculation from measured TPR and FPR on PhreshPhish test, not a direct measurement"
+      }
+    ],
+    "v2b": [
+      {
+        "base_rate": 0.0005,
+        "base_rate_pct": "0.05%",
+        "calculated_precision": 0.008825,
+        "note": "calculation from measured TPR and FPR on PhreshPhish test, not a direct measurement"
+      },
+      {
+        "base_rate": 0.01,
+        "base_rate_pct": "1.00%",
+        "calculated_precision": 0.152388,
+        "note": "calculation from measured TPR and FPR on PhreshPhish test, not a direct measurement"
+      },
+      {
+        "base_rate": 0.05,
+        "base_rate_pct": "5.00%",
+        "calculated_precision": 0.483678,
+        "note": "calculation from measured TPR and FPR on PhreshPhish test, not a direct measurement"
+      }
+    ],
+    "v2c": [
+      {
+        "base_rate": 0.0005,
+        "base_rate_pct": "0.05%",
+        "calculated_precision": 0.008299,
+        "note": "calculation from measured TPR and FPR on PhreshPhish test, not a direct measurement"
+      },
+      {
+        "base_rate": 0.01,
+        "base_rate_pct": "1.00%",
+        "calculated_precision": 0.144546,
+        "note": "calculation from measured TPR and FPR on PhreshPhish test, not a direct measurement"
+      },
+      {
+        "base_rate": 0.05,
+        "base_rate_pct": "5.00%",
+        "calculated_precision": 0.468204,
+        "note": "calculation from measured TPR and FPR on PhreshPhish test, not a direct measurement"
+      }
+    ],
+    "v2d": [
+      {
+        "base_rate": 0.0005,
+        "base_rate_pct": "0.05%",
+        "calculated_precision": 0.007752,
+        "note": "calculation from measured TPR and FPR on PhreshPhish test, not a direct measurement"
+      },
+      {
+        "base_rate": 0.01,
+        "base_rate_pct": "1.00%",
+        "calculated_precision": 0.136255,
+        "note": "calculation from measured TPR and FPR on PhreshPhish test, not a direct measurement"
+      },
+      {
+        "base_rate": 0.05,
+        "base_rate_pct": "5.00%",
+        "calculated_precision": 0.451139,
+        "note": "calculation from measured TPR and FPR on PhreshPhish test, not a direct measurement"
+      }
+    ]
+  },
+  "selection_rule_result": {
+    "rule_description": "Lowest worst-case FPR across the 4 dev homepage formats, subject to dev phishing recall >= 90% and PhreshPhish domain-disjoint F1 within 5 points of v2a.",
+    "v2a_domain_disjoint_f1": 0.905796,
+    "min_allowed_domain_disjoint_f1": 0.855796,
+    "candidates": [
+      {
+        "variant": "v2a",
+        "worst_case_format_fpr": 1.0,
+        "dev_phishing_recall": 0.923333,
+        "phreshphish_domain_disjoint_f1": 0.905796,
+        "passes_dev_recall_ge_90": true,
+        "passes_disjoint_f1_within_5pts_of_v2a": true,
+        "passes_rule": true
+      },
+      {
+        "variant": "v2b",
+        "worst_case_format_fpr": 0.04,
+        "dev_phishing_recall": 0.896667,
+        "phreshphish_domain_disjoint_f1": 0.873814,
+        "passes_dev_recall_ge_90": false,
+        "passes_disjoint_f1_within_5pts_of_v2a": true,
+        "passes_rule": false
+      },
+      {
+        "variant": "v2c",
+        "worst_case_format_fpr": 0.113333,
+        "dev_phishing_recall": 0.916667,
+        "phreshphish_domain_disjoint_f1": 0.878102,
+        "passes_dev_recall_ge_90": true,
+        "passes_disjoint_f1_within_5pts_of_v2a": true,
+        "passes_rule": true
+      },
+      {
+        "variant": "v2d",
+        "worst_case_format_fpr": 0.013333,
+        "dev_phishing_recall": 0.916667,
+        "phreshphish_domain_disjoint_f1": 0.87844,
+        "passes_dev_recall_ge_90": true,
+        "passes_disjoint_f1_within_5pts_of_v2a": true,
+        "passes_rule": true
+      }
+    ],
+    "selected_variant": "v2d",
+    "status": "SELECTED",
+    "message": "Selected v2d with worst-case format FPR 1.33% (dev recall 91.67%, PhreshPhish domain-disjoint F1 87.84%)."
+  },
+  "anecdote_urls": [
+    {
+      "url": "https://www.google.com/search?q=machine+learning",
+      "p_v2a": 0.977396,
+      "p_v2b": 0.881073,
+      "p_v2c": 0.978522,
+      "p_v2d": 0.995228,
+      "p_model_final": 0.571231,
+      "label_note": "anecdote (not a rate)"
+    },
+    {
+      "url": "https://google.com/search?q=machine+learning",
+      "p_v2a": 0.992772,
+      "p_v2b": 0.986874,
+      "p_v2c": 0.978522,
+      "p_v2d": 0.995228,
+      "p_model_final": 0.965743,
+      "label_note": "anecdote (not a rate)"
+    },
+    {
+      "url": "https://web.whatsapp.com/",
+      "p_v2a": 0.434189,
+      "p_v2b": 0.123663,
+      "p_v2c": 0.727151,
+      "p_v2d": 0.633609,
+      "p_model_final": 0.9784,
+      "label_note": "anecdote (not a rate)"
+    },
+    {
+      "url": "https://www.youtube.com",
+      "p_v2a": 0.98995,
+      "p_v2b": 0.120331,
+      "p_v2c": 0.291672,
+      "p_v2d": 0.072642,
+      "p_model_final": 0.001161,
+      "label_note": "anecdote (not a rate)"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Machine_learning",
+      "p_v2a": 0.014483,
+      "p_v2b": 0.023591,
+      "p_v2c": 0.025655,
+      "p_v2d": 0.037472,
+      "p_model_final": 0.707708,
+      "label_note": "anecdote (not a rate)"
+    },
+    {
+      "url": "https://github.com/scikit-learn/scikit-learn",
+      "p_v2a": 0.019967,
+      "p_v2b": 0.038806,
+      "p_v2c": 0.004362,
+      "p_v2d": 0.008421,
+      "p_model_final": 0.108911,
+      "label_note": "anecdote (not a rate)"
+    }
+  ]
+}
